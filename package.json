@@ -27,11 +27,8 @@
   "devDependencies": {
     "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
-<<<<<<< HEAD
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-=======
->>>>>>> 03a355fbe7feb16e6efe8b9a038e50c09b35be11
     "autoprefixer": "^10.4.21",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
