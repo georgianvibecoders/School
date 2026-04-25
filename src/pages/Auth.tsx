@@ -1,10 +1,29 @@
-import { useState } from 'react';
+import { useState, FormEvent } from 'react';
 import { motion } from 'motion/react';
-import { Mail, Lock, User, LogIn, ArrowRight, GraduationCap } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Mail, Lock, User, LogIn, ArrowRight, GraduationCap, Info } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 
 export default function Auth() {
   const [isLogin, setIsLogin] = useState(true);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const navigate = useNavigate();
+
+  const fillTestCredentials = (role: string) => {
+    setEmail(`${role}@eduschool.edu`);
+    setPassword(`${role}2024!`);
+  };
+
+  const handleLogin = (e: FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    
+    // Mock routing based on email prefix
+    if (email.startsWith('teacher')) navigate('/dashboard/teacher');
+    else if (email.startsWith('admin')) navigate('/dashboard/admin');
+    else if (email.startsWith('parent')) navigate('/dashboard/parent');
+    else navigate('/dashboard/student');
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-slate-50">
@@ -32,7 +51,45 @@ export default function Auth() {
             </p>
           </div>
 
-          <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+          {isLogin && (
+            <div className="mb-6 bg-blue-50 border border-blue-100 rounded-xl p-4 flex flex-col gap-3">
+              <div className="flex items-start gap-3">
+                <Info className="h-5 w-5 text-blue-500 shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm font-bold text-blue-900 mb-1">სატესტო ანგარიშები (Test Accounts)</p>
+                  <p className="text-xs text-blue-700 mb-2">Click to fill credentials</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <button 
+                  onClick={() => fillTestCredentials('student')}
+                  className="text-xs bg-white text-blue-700 px-2 py-2 rounded-lg font-bold border border-blue-200 hover:bg-blue-100 transition-colors shadow-sm"
+                >
+                  Student
+                </button>
+                <button 
+                  onClick={() => fillTestCredentials('teacher')}
+                  className="text-xs bg-white text-blue-700 px-2 py-2 rounded-lg font-bold border border-blue-200 hover:bg-blue-100 transition-colors shadow-sm"
+                >
+                  Teacher
+                </button>
+                <button 
+                  onClick={() => fillTestCredentials('parent')}
+                  className="text-xs bg-white text-blue-700 px-2 py-2 rounded-lg font-bold border border-blue-200 hover:bg-blue-100 transition-colors shadow-sm"
+                >
+                  Parent
+                </button>
+                <button 
+                  onClick={() => fillTestCredentials('admin')}
+                  className="text-xs bg-white text-blue-700 px-2 py-2 rounded-lg font-bold border border-blue-200 hover:bg-blue-100 transition-colors shadow-sm"
+                >
+                  Admin
+                </button>
+              </div>
+            </div>
+          )}
+
+          <form className="space-y-5" onSubmit={handleLogin}>
             
             {/* Conditional Name Field for Register */}
             {!isLogin && (
@@ -56,6 +113,8 @@ export default function Auth() {
               <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
               <input 
                 type="email" 
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email Address" 
                 className="w-full pl-12 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all placeholder:text-slate-400"
               />
@@ -65,6 +124,8 @@ export default function Auth() {
               <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
               <input 
                 type="password" 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 placeholder="Password" 
                 className="w-full pl-12 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all placeholder:text-slate-400"
               />

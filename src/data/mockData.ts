@@ -31,6 +31,9 @@ export interface StudentProfile {
   achievements: string[];
   testimonial: string;
   avatar: string;
+  bio?: string;
+  detailedAchievements?: { title: string; description: string; score: number }[];
+  projects?: { title: string; description: string; role: string }[];
 }
 
 export interface SchoolAward {
