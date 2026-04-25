@@ -1,6 +1,10 @@
 import React from 'react';
 import DashboardLayout from '../../layouts/DashboardLayout';
+<<<<<<< HEAD
 import { Settings } from 'lucide-react';
+=======
+import { Settings, Tool } from 'lucide-react';
+>>>>>>> 03a355fbe7feb16e6efe8b9a038e50c09b35be11
 import { motion } from 'motion/react';
 
 interface Props {

@@ -69,7 +69,11 @@ export default function Home() {
               <img 
                 src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
                 alt="Students studying" 
+<<<<<<< HEAD
                 className="relative rounded-[2.5rem] shadow-2xl object-cover h-150 w-full"
+=======
+                className="relative rounded-[2.5rem] shadow-2xl object-cover h-[600px] w-full"
+>>>>>>> 03a355fbe7feb16e6efe8b9a038e50c09b35be11
               />
             </motion.div>
           </div>
